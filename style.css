@@ -193,11 +193,38 @@ section { padding: 120px 40px; }
 .modal-overlay.active { display: flex; opacity: 1; }
 .coming-soon-modal {
   background: var(--modal-bg); color: var(--white);
-  padding: 80px 60px; border-radius: var(--radius-lg);
-  max-width: 500px; text-align: center; position: relative;
+  padding: 60px 40px; border-radius: var(--radius-lg);
+  width: 90%; max-width: 500px; text-align: center; position: relative;
+  max-height: 90vh; overflow-y: auto;
 }
-.modal-close { position: absolute; top: 30px; right: 30px; font-size: 1.5rem; color: rgba(255,255,255,0.6); }
+.modal-close { 
+  position: absolute; top: 20px; right: 20px; font-size: 1.5rem; 
+  color: rgba(255,255,255,0.6); width: 36px; height: 36px; 
+  background: rgba(255,255,255,0.1); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.3s;
+}
+.modal-close:hover { background: rgba(255,255,255,0.2); }
 
+.modal-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.1); border-radius: 20px;
+  padding: 6px 16px; font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 24px;
+}
+.coming-soon-modal h2 {
+  font-size: clamp(2.5rem, 8vw, 4rem); line-height: 1; margin-bottom: 24px;
+  font-family: 'Playfair Display', serif; font-weight: 600;
+}
+.coming-soon-modal p {
+  font-size: clamp(0.9rem, 3vw, 1.1rem); opacity: 0.8; margin-bottom: 30px;
+}
+.modal-divider {
+  border: 0; border-top: 1px solid rgba(255,255,255,0.15); margin-bottom: 24px;
+}
+.modal-brand {
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em; opacity: 0.6;
+}
 /* --- Reveal on Scroll --- */
 .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s var(--transition-smooth); }
 .reveal.active { opacity: 1; transform: translateY(0); }
